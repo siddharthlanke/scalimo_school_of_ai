@@ -1,0 +1,1 @@
+# scalimo_school_of_ai
