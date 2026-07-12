@@ -39,3 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/Users/siddharthlanke/Documents/scalimo ai/frontend/OCX
+

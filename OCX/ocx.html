@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPCenter X (OCX) MetaModel Framework &mdash; Platform Guide</title>
+<style>
+  /* === RESET & BASE === */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.72;
+    color: #1a1a1a;
+    background: #f7f8fa;
+  }
+ 
+  /* === LAYOUT === */
+  .page-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 36px 80px;
+    background: #ffffff;
+    border-left: 1px solid #e0e3e8;
+    border-right: 1px solid #eh;
+  }
+ 
+  /* === TYPOGRAPHY === */
+  h1 {
+    font-size: 2.1rem; font-weight: 700;
+    color: #009999;
+    border-bottom: 3px solid #009999;
+    padding-bottom: 12px;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 1.55rem; font-weight: 600;
+    color: #004d4d;
+    margin-top: 48px;
+    border-bottom: 2px solid #e0e3e8;
+    padding-bottom: 8px;
+  }
+  h3 {
+    font-size: 1.2rem; font-weight: 600;
+    color: #006666;
+    margin-top: 32px;
+  }
+  h4 {
+    font-size: 1.05rem; font-weight: 600;
+    color: #333;
+    margin-top: 24px;
+  }
+  p { margin: 0.6em 0 1em; }
+  a { color: #007a7a; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+ 
+  /* === SUBTITLE === */
+  .subtitle {
+    font-size: 1.05rem;
+    color: #555;
+    margin-top: -8px;
+    margin-bottom: 32px;
+  }
+ 
+  /* === TABLE OF CONTENTS === */
+  .toc {
+    background: #f0f6f6;
+    border: 1px solid #cde0e0;
+    border-radius: 6px;
+    padding: 20px 28px;
+    margin-bottom: 36px;
+  }
+  .toc h2 {
+    font-size: 1.2rem;
+    margin-top: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+    color: #004d4d;
+  }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc ol li { margin: 4px 0; }
+  .toc ol li a { font-weight: 500; }
+  .toc ol ol { margin-top: 2px; }
+  .toc ol ol li { font-size: 0.93rem; font-weight: 400; }
+ 
+  /* === CODE === */
+  code {
+    font-family: "Cascadia Code", "Fira Code", "Consolas", monospace;
+    font-size: 0.88em;
+    background: #f0f2f5;
+    padding: 2px 5px;
+    border-radius: 3px;
+    color: #c7254e;
+  }
+  pre {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 18px 22px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    margin: 12px 0 20px;
+  }
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+  }
+  /* Syntax highlighting colors */
+  .kw  { color: #cba6f7; }   /* keywords */
+  .ty  { color: #89b4fa; }   /* types */
+  .str { color: #a6e3a1; }   /* strings */
+  .cm  { color: #6c7086; }   /* comments */
+  .num { color: #fab387; }   /* numbers */
+  .at  { color: #f9e2af; }   /* attributes */
+  .fn  { color: #89dceb; }   /* functions/methods */
+  .op  { color: #94e2d5; }   /* operators */
+  .jk  { color: #89b4fa; }   /* JSON keys */
+  .jv  { color: #a6e3a1; }   /* JSON values */
+  .sql { color: #cba6f7; }   /* SQL keywords */
+ 
+  /* === TABLES === */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 24px;
+    font-size: 0.93rem;
+  }
+  th, td {
+    border: 1px solid #d0d5dd;
+    padding: 9px 13px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eef3f3;
+    font-weight: 600;
+    color: #004d4d;
+  }
+  tr:nth-child(even) { background: #f9fafb; }
+ 
+  /* === CALLOUTS === */
+  .callout {
+    border-left: 4px solid;
+    padding: 14px 18px;
+    margin: 16px 0 20px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.95rem;
+  }
+  .callout-tip    { border-color: #009999; background: #e8f5f5; }
+  .callout-warn   { border-color: #d97706; background: #fef9ee; }
+  .callout-danger  { border-color: #dc2626; background: #fef2f2; }
+  .callout-info   { border-color: #3b82f6; background: #eff6ff; }
+  .callout strong  { display: block; margin-bottom: 4px; }
+ 
+  /* === COLLAPSIBLE === */
+  details {
+    margin: 10px 0 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    padding: 0;
+  }
+  details summary {
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #f5f7fa;
+    border-radius: 6px;
+    list-style: none;
+  }
+  details summary::before {
+    content: "\25B6  ";
+    font-size: 0.75em;
+    color: #666;
+  }
+  details[open] summary::before {
+    content: "\25BC  ";
+  }
+  details[open] summary {
+    border-bottom: 1px solid #d0d5dd;
+    border-radius: 6px 6px 0 0;
+  }
+  details > *:not(summary) {
+    padding: 0 16px;
+  }
+  details > pre {
+    margin: 12px 16px 16px;
+  }
+ 
+  /* === HORIZONTAL RULE === */
+  hr {
+    border: none;
+    border-top: 2px solid #e0e3e8;
+    margin: 48px 0;
+  }
+ 
+  /* === PRINT === */
+  @media print {
+    body { background: #fff; }
+    .page-wrapper { border: none; padding: 0 20px; max-width: 100%; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+    details { border: none; }
+    details summary { background: none; }
+    .toc { break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+  @page { margin: 1.5cm 2cm; }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+ 
+<!-- ========== TITLE ========== -->
+<h1>OPCenter X (OCX) MetaModel Framework</h1>
+<p class="subtitle">A Complete Beginner's Guide to Building Modules on the Siemens MOM Platform</p>
+ 
+<!-- ========== TABLE OF CONTENTS ========== -->
+<nav class="toc">
+<h2>Table of Contents</h2>
+<ol>
+  <li><a href="#what-is-ocx">What Is OPCenter X (OCX)?</a></li>
+  <li><a href="#core-concepts">Core Concepts</a>
+    <ol>
+      <li><a href="#modules">Modules</a></li>
+      <li><a href="#metamodel-framework">MetaModel Framework</a></li>
+      <li><a href="#modelconfig">modelconfig.json</a></li>
+      <li><a href="#dependencies-props">dependencies.props</a></li>
+      <li><a href="#json-sidecars">JSON Sidecars</a></li>
+    </ol>
+  </li>
+  <li><a href="#entity-types">Entity Types (Base Classes)</a>
+    <ol>
+      <li><a href="#tracked-object">TrackedObject</a></li>
+      <li><a href="#named-object">NamedObject</a></li>
+      <li><a href="#subentity-of">SubentityObjectOf&lt;T&gt;</a></li>
+      <li><a href="#service-detail">ServiceDetail</a></li>
+      <li><a href="#base-class-decision">When to Use Which Base Class</a></li>
+    </ol>
+  </li>
+  <li><a href="#field-types">Field Types</a></li>
+  <li><a href="#service-types">Service Types</a>
+    <ol>
+      <li><a href="#tracked-object-service">TrackedObjectService</a></li>
+      <li><a href="#named-object-service">NamedObjectService&lt;T&gt;</a></li>
+      <li><a href="#shopfloor-service">ShopfloorService</a></li>
+      <li><a href="#inquiry-service">InquiryService</a></li>
+    </ol>
+  </li>
+  <li><a href="#service-detail-dtos">ServiceDetail DTOs</a></li>
+  <li><a href="#json-sidecar-contract">JSON Sidecar Contract</a></li>
+  <li><a href="#momsql-queries">momsql Queries</a></li>
+  <li><a href="#api-patterns">API Patterns</a></li>
+  <li><a href="#execution-context">_ExecutionContext API</a></li>
+  <li><a href="#enums">Enums</a></li>
+  <li><a href="#seed-data">Seed Data</a></li>
+  <li><a href="#permission-groups">Permission Groups</a></li>
+  <li><a href="#module-setup">Module Setup (from OCX Template)</a></li>
+  <li><a href="#pitfalls">Common Pitfalls and Lessons Learned</a></li>
+  <li><a href="#glossary">Glossary</a></li>
+</ol>
+</nav>
+ 
+<!-- ================================================================ -->
+<h2 id="what-is-ocx">1. What Is OPCenter X (OCX)?</h2>
+ 
+<p>OPCenter X is a cloud-native Manufacturing Operations Management (MOM) platform built by us at Siemens. It helps factories digitize and manage manufacturing processes &mdash; from tracking raw materials to coordinating production schedules to enforcing quality rules on the shop floor.</p>
+ 
+<p>Think of it this way: a factory has many different concerns. Quality engineers need to define inspection rules. Logistics teams need to track materials. Production planners need to schedule work orders. Each of these concerns maps to a <strong>module</strong> in OCX.</p>
+ 
+<h3>Modular Architecture</h3>
+ 
+<p>OCX isn't a monolith. It's built as a set of independent, composable <strong>modules</strong>. Each module:</p>
+ 
+<ul>
+  <li>Lives in its own Git repository (named <code>M1_&lt;ModuleName&gt;</code>).</li>
+  <li>Has its own database tables.</li>
+  <li>Exposes its own REST API endpoints.</li>
+  <li>Can depend on other modules through <strong>Git submodules</strong> (most commonly <code>M1_Common</code>).</li>
+</ul>
+ 
+<p>When the platform starts, it loads all modules, reads their metadata, creates database tables automatically, and exposes API endpoints &mdash; all based on the code and JSON metadata you write.</p>
+ 
+<div class="callout callout-tip">
+  <strong>Key Insight</strong>
+  You don't write SQL to create tables. You don't write controllers for API routes. The MetaModel framework does that for you. You write C# model classes and JSON sidecar files, and the platform generates everything else at startup.
+</div>
+ 
+<!-- ================================================================ -->
+<h2 id="core-concepts">2. Core Concepts</h2>
+ 
+<h3 id="modules">2.1 Modules</h3>
+ 
+<p>A module is a self-contained unit of functionality. Its repository follows a standard structure:</p>
+ 
+<pre><code>M1_MyModule/
+  Code/
+    Config/               <span class="cm"># modelconfig.json, SeedDataFiles/</span>
+    Model/                <span class="cm"># Entity classes + JSON sidecars</span>
+      BusinessRule/
+        BusinessRule.cs
+        BusinessRule.json
+    Service/              <span class="cm"># Service classes + JSON sidecars</span>
+      BusinessRule/
+        CreateBusinessRuleService.cs
+        CreateBusinessRuleService.json
+    Tests/                <span class="cm"># Unit tests</span>
+    Helper/               <span class="cm"># Error codes, utilities, migrations</span>
+    DatabaseEntities/     <span class="cm"># momsql queries</span>
+  Code/dependencies.props <span class="cm"># DLL version source</span>
+  Code/MOMPermissionGroups.json
+  M1_Common/              <span class="cm"># Git submodule</span>
+</code></pre>
+ 
+<h3 id="metamodel-framework">2.2 The MetaModel Framework</h3>
+ 
+<p>The MetaModel framework is the runtime engine that powers every module. It handles:</p>
+ 
+<ul>
+  <li><strong>Persistence</strong> &mdash; reads your JSON sidecars and creates database tables and columns automatically.</li>
+  <li><strong>API exposure</strong> &mdash; generates REST endpoints for your services and named objects.</li>
+  <li><strong>Field registration</strong> &mdash; injects field instances at runtime so you don't use <code>new</code> to create them.</li>
+  <li><strong>Transaction management</strong> &mdash; wraps each top-level service call in a single database transaction.</li>
+  <li><strong>Audit trail</strong> &mdash; tracks who changed what and when.</li>
+</ul>
+ 
+<h3 id="modelconfig">2.3 modelconfig.json</h3>
+ 
+<p>Every module has exactly one <code>modelconfig.json</code> file. It declares the module's identity:</p>
+ 
+<pre><code>{
+  <span class="jk">"name"</span>: <span class="jv">"Rule"</span>,
+  <span class="jk">"description"</span>: <span class="jv">"Business rule management module"</span>,
+  <span class="jk">"version"</span>: <span class="jv">"1.0.0"</span>,
+  <span class="jk">"platformVersion"</span>: <span class="jv">"4.6.0"</span>,
+  <span class="jk">"namespacePrefix"</span>: <span class="jv">"Siemens.MOM.Metadata"</span>,
+  <span class="jk">"modelDependencies"</span>: [
+    { <span class="jk">"name"</span>: <span class="jv">"Common"</span>, <span class="jk">"version"</span>: <span class="jv">"5.2.0"</span> }
+  ],
+  <span class="jk">"binaryDependencies"</span>: []
+}
+</code></pre>
+ 
+<p>All keys are <strong>camelCase</strong>. The <code>name</code> field is stable after first deployment &mdash; never rename it.</p>
+ 
+<h3 id="dependencies-props">2.4 dependencies.props</h3>
+ 
+<p>Here's something that trips people up: <code>modelconfig.json</code> declares the module version, but the <strong>real</strong> version source for the compiled DLL is <code>Code/dependencies.props</code>.</p>
+ 
+<pre><code><span class="cm">&lt;!-- Code/dependencies.props --&gt;</span>
+&lt;<span class="kw">Project</span>&gt;
+  &lt;<span class="kw">PropertyGroup</span>&gt;
+    &lt;<span class="ty">ModelVersion</span>&gt;1.0.0&lt;/<span class="ty">ModelVersion</span>&gt;
+  &lt;/<span class="kw">PropertyGroup</span>&gt;
+&lt;/<span class="kw">Project</span>&gt;
+</code></pre>
+ 
+<div class="callout callout-warn">
+  <strong>Version Sync Rule</strong>
+  The version in <code>modelconfig.json</code> and the <code>&lt;ModelVersion&gt;</code> in <code>dependencies.props</code> must always match. A mismatch causes build and runtime errors. Update both files in the same commit.
+</div>
+ 
+<h3 id="json-sidecars">2.5 JSON Sidecars</h3>
+ 
+<p>Every <code>.cs</code> class needs a matching <code>.json</code> sidecar file (with two exceptions: ServiceDetail DTOs and enums). The sidecar tells the framework how to persist the class, which fields to expose in the API, and how to label things in the UI.</p>
+ 
+<p>A model sidecar defines the database table and column mappings. A service sidecar defines inputs, outputs, and API exposure. We'll cover the full contract in <a href="#json-sidecar-contract">Section 7</a>.</p>
+ 
+<!-- ================================================================ -->
+<h2 id="entity-types">3. Entity Types (Base Classes)</h2>
+ 
+<p>Every model class in OCX extends one of a handful of base classes. Each base class gives you different capabilities. Let's walk through them.</p>
+ 
+<h3 id="tracked-object">3.1 TrackedObject</h3>
+ 
+<p>Use <code>TrackedObject</code> for mutable entities that need explicit lifecycle services (create, update, delete) and an audit trail. Think of production orders, logistics records, or business rules &mdash; things that change over time and where you need to know who changed what.</p>
+ 
+<pre><code>[<span class="at">COTypeId</span>(<span class="str">"AFF8FfV"</span>)]
+<span class="kw">public class</span> <span class="ty">BusinessRule</span> : <span class="ty">TrackedObject</span>
+{
+    <span class="kw">public</span> <span class="ty">StringField</span> NameField = <span class="kw">null</span>;
+    <span class="kw">public string</span> Name { <span class="kw">get</span> => NameField.Value; <span class="kw">set</span> => NameField.Value = value; }
+ 
+    <span class="kw">public</span> <span class="ty">BooleanField</span> IsEnabledField = <span class="kw">null</span>;
+    <span class="kw">public bool</span> IsEnabled { <span class="kw">get</span> => IsEnabledField.Value; <span class="kw">set</span> => IsEnabledField.Value = value; }
+ 
+    <span class="kw">public</span> <span class="ty">IntegerField</span> PriorityField = <span class="kw">null</span>;
+    <span class="kw">public int</span> Priority { <span class="kw">get</span> => PriorityField.Value; <span class="kw">set</span> => PriorityField.Value = value; }
+ 
+    <span class="kw">protected override void</span> <span class="fn">_RegisterFieldTypes</span>()
+    {
+        <span class="kw">base</span>._RegisterFieldTypes();
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">StringField</span>&lt;<span class="ty">BusinessRule</span>&gt;.Get(<span class="kw">nameof</span>(Name)));
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">BooleanField</span>&lt;<span class="ty">BusinessRule</span>&gt;.Get(<span class="kw">nameof</span>(IsEnabled)));
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">IntegerField</span>&lt;<span class="ty">BusinessRule</span>&gt;.Get(<span class="kw">nameof</span>(Priority)));
+    }
+}
+</code></pre>
+ 
+<p>Key characteristics:</p>
+<ul>
+  <li>You write explicit services for every operation (Create, Update, Delete).</li>
+  <li>Supports history and audit trail.</li>
+  <li>Has <code>LastActivityDate</code> tracking.</li>
+  <li>Does <strong>not</strong> get automatic CRUD API &mdash; you must create service classes.</li>
+</ul>
+ 
+<h3 id="named-object">3.2 NamedObject</h3>
+ 
+<p>Use <code>NamedObject</code> for stable configuration and master-data entities. Things like materials, execution points, rule categories, or equipment definitions. The platform gives you free CRUD APIs without writing any service code.</p>
+ 
+<pre><code>[<span class="at">COTypeId</span>(<span class="str">"0xnN7jE"</span>)]
+<span class="kw">public partial class</span> <span class="ty">RuleCategory</span> : <span class="ty">NamedObject</span>
+{
+    <span class="kw">public</span> <span class="ty">StringField</span> DescriptionField = <span class="kw">null</span>;
+    <span class="kw">public string</span> Description { <span class="kw">get</span> => DescriptionField.Value; <span class="kw">set</span> => DescriptionField.Value = value; }
+ 
+    <span class="kw">protected override void</span> <span class="fn">_RegisterFieldTypes</span>()
+    {
+        <span class="kw">base</span>._RegisterFieldTypes();
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">StringField</span>&lt;<span class="ty">RuleCategory</span>&gt;.Get(<span class="kw">nameof</span>(Description)));
+    }
+}
+</code></pre>
+ 
+<p>Key characteristics:</p>
+<ul>
+  <li>Gets automatic platform CRUD endpoints (POST to create, GET by name, PUT to update, DELETE).</li>
+  <li>Provides <code>Name</code>, <code>FriendlyName</code>, and <code>Description</code> fields by default.</li>
+  <li>Can be customized with a <code>NamedObjectService&lt;T&gt;</code> if you need custom logic.</li>
+  <li>Ideal for reference data and configuration entities.</li>
+</ul>
+ 
+<h3 id="subentity-of">3.3 SubentityObjectOf&lt;T&gt; and NamedSubentityOf&lt;T&gt;</h3>
+ 
+<p>These are child entities owned by a parent. They can't exist independently.</p>
+ 
+<table>
+  <tr><th>Base Class</th><th>Identity</th><th>Use When</th></tr>
+  <tr>
+    <td><code>NamedSubentityOf&lt;TParent&gt;</code></td>
+    <td>Name (unique within parent)</td>
+    <td>Named children: zones, specs, properties</td>
+  </tr>
+  <tr>
+    <td><code>SubentityObjectOf&lt;TParent&gt;</code></td>
+    <td>Auto InstanceId</td>
+    <td>Anonymous rows: steps, log entries, detail records</td>
+  </tr>
+</table>
+ 
+<pre><code>[<span class="at">COTypeId</span>(<span class="str">"AFF8FfV"</span>)]
+<span class="kw">public partial class</span> <span class="ty">RuleConditionGroup</span> : <span class="ty">SubentityObjectOf</span>&lt;<span class="ty">BusinessRule</span>&gt;
+{
+    <span class="kw">public</span> <span class="ty">StringField</span> ExpressionField = <span class="kw">null</span>;
+    <span class="kw">public string</span> Expression { <span class="kw">get</span> => ExpressionField.Value; <span class="kw">set</span> => ExpressionField.Value = value; }
+ 
+    <span class="kw">protected override void</span> <span class="fn">_RegisterFieldTypes</span>()
+    {
+        <span class="kw">base</span>._RegisterFieldTypes();
+        <span class="cm">// Do NOT register Parent &mdash; the base class provides it</span>
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">StringField</span>&lt;<span class="ty">RuleConditionGroup</span>&gt;.Get(<span class="kw">nameof</span>(Expression)));
+    }
+}
+</code></pre>
+ 
+<div class="callout callout-warn">
+  <strong>Do NOT register Parent or Name</strong>
+  Both <code>SubentityObjectOf&lt;T&gt;</code> and <code>NamedSubentityOf&lt;T&gt;</code> auto-provide the <code>Parent</code> field. You must still declare it in the JSON sidecar with a <code>Persistence.ColumnName</code>, but never register it in C#.
+</div>
+ 
+<h3 id="service-detail">3.4 ServiceDetail</h3>
+ 
+<p>ServiceDetail is a temporary data container. It carries structured input from the API to a service, but it's <strong>never stored in the database</strong>. Think of it as a DTO (Data Transfer Object) that the platform knows how to deserialize.</p>
+ 
+<pre><code>[<span class="at">COTypeId</span>(<span class="str">"x9k2Lpq"</span>)]
+<span class="kw">public sealed partial class</span> <span class="ty">ConditionGroupDetail</span> : <span class="ty">ServiceDetail</span>
+{
+    <span class="kw">public</span> <span class="ty">StringField</span> ExpressionField = <span class="kw">null</span>;
+    <span class="kw">public string</span> Expression { <span class="kw">get</span> => ExpressionField.Value; <span class="kw">set</span> => ExpressionField.Value = value; }
+ 
+    <span class="kw">public</span> <span class="ty">IntegerField</span> SequenceField = <span class="kw">null</span>;
+    <span class="kw">public int</span> Sequence { <span class="kw">get</span> => SequenceField.Value; <span class="kw">set</span> => SequenceField.Value = value; }
+ 
+    <span class="kw">protected override void</span> <span class="fn">_RegisterFieldTypes</span>()
+    {
+        <span class="kw">base</span>._RegisterFieldTypes();
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">StringField</span>&lt;<span class="ty">ConditionGroupDetail</span>&gt;.Get(<span class="kw">nameof</span>(Expression)));
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">IntegerField</span>&lt;<span class="ty">ConditionGroupDetail</span>&gt;.Get(<span class="kw">nameof</span>(Sequence)));
+    }
+ 
+    <span class="kw">public override void</span> <span class="fn">Validate</span>()
+    {
+        <span class="kw">if</span> (<span class="kw">string</span>.IsNullOrWhiteSpace(Expression))
+            <span class="kw">throw new</span> <span class="ty">MOMUserException</span>(<span class="str">"Expression is required."</span>, <span class="num">42201</span>);
+    }
+}
+</code></pre>
+ 
+<p>We'll cover ServiceDetail patterns in detail in <a href="#service-detail-dtos">Section 6</a>.</p>
+ 
+<h3 id="base-class-decision">3.5 When to Use Which Base Class</h3>
+ 
+<table>
+  <tr><th>Need</th><th>Base Class</th></tr>
+  <tr><td>Mutable entity with explicit create/update/delete services and audit trail</td><td><code>TrackedObject</code></td></tr>
+  <tr><td>Stable configuration or master data with platform-default CRUD</td><td><code>NamedObject</code></td></tr>
+  <tr><td>Child rows owned by a parent (identified by name)</td><td><code>NamedSubentityOf&lt;T&gt;</code></td></tr>
+  <tr><td>Child rows owned by a parent (anonymous, auto-ID)</td><td><code>SubentityObjectOf&lt;T&gt;</code></td></tr>
+  <tr><td>Temporary data container for API input (not stored)</td><td><code>ServiceDetail</code></td></tr>
+</table>
+ 
+<h4>The [COTypeId] Requirement</h4>
+ 
+<p>Every entity class needs a <code>[COTypeId("...")]</code> attribute. This is a unique identifier generated by the platform's ID generator tool. Never hand-craft these values.</p>
+ 
+<pre><code><span class="cm"># Generate a COTypeId</span>
+printf <span class="str">"1\nN\n"</span> | MetadataRuntime/Platform/bin/Debug/publish/Siemens.MOM.Platform.Tools.IdGenerator.exe COTypeId
+</code></pre>
+ 
+<div class="callout callout-danger">
+  <strong>Never Leave Blank COTypeIds</strong>
+  A blank <code>[COTypeId("")]</code> will prevent the API from starting. Always generate a real value.
+</div>
+ 
+<!-- ================================================================ -->
+<h2 id="field-types">4. Field Types</h2>
+ 
+<p>Every field in a model or service class follows the same pattern: a backing <code>Field</code> member (injected by the framework at runtime) and a property accessor.</p>
+ 
+<h3>Scalar Fields</h3>
+ 
+<table>
+  <tr><th>FieldInitializer</th><th>C# Type</th><th>Use For</th></tr>
+  <tr><td><code>StringField&lt;T&gt;</code></td><td><code>string</code></td><td>Identifiers, codes, comments, free text</td></tr>
+  <tr><td><code>IntegerField&lt;T&gt;</code></td><td><code>int</code></td><td>Counts, priority, sequence numbers</td></tr>
+  <tr><td><code>BooleanField&lt;T&gt;</code></td><td><code>bool</code></td><td>True/false flags</td></tr>
+  <tr><td><code>DecimalField&lt;T&gt;</code></td><td><code>decimal</code></td><td>Quantities, weights, dimensions</td></tr>
+  <tr><td><code>DateTimeField&lt;T&gt;</code></td><td><code>DateTimeOffset</code></td><td>Timestamps and schedule windows</td></tr>
+  <tr><td><code>NameField&lt;T&gt;</code></td><td><code>string</code></td><td>Canonical named-object identity</td></tr>
+</table>
+ 
+<pre><code><span class="cm">// Scalar field declaration pattern</span>
+<span class="kw">public</span> <span class="ty">StringField</span> CodeField = <span class="kw">null</span>;
+<span class="kw">public string</span> Code { <span class="kw">get</span> => CodeField.Value; <span class="kw">set</span> => CodeField.Value = value; }
+ 
+<span class="kw">public</span> <span class="ty">IntegerField</span> PriorityField = <span class="kw">null</span>;
+<span class="kw">public int</span> Priority { <span class="kw">get</span> => PriorityField.Value; <span class="kw">set</span> => PriorityField.Value = value; }
+ 
+<span class="kw">public</span> <span class="ty">DateTimeField</span> StartDateField = <span class="kw">null</span>;
+<span class="kw">public</span> <span class="ty">DateTimeOffset</span> StartDate { <span class="kw">get</span> => StartDateField.Value; <span class="kw">set</span> => StartDateField.Value = value; }
+</code></pre>
+ 
+<h3>Enum Fields</h3>
+ 
+<p>Use <code>StdEnumField&lt;T&gt;</code> for enum values. The value is stored as a <code>byte</code> in the database.</p>
+ 
+<pre><code><span class="cm">// Registration</span>
+RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">StdEnumField</span>&lt;<span class="ty">MyModel</span>, <span class="ty">RuleStatus</span>&gt;.Get(<span class="kw">nameof</span>(Status)));
+ 
+<span class="cm">// Backing field and accessor</span>
+<span class="kw">public</span> <span class="ty">StdEnumField</span>&lt;<span class="ty">RuleStatus</span>&gt; StatusField = <span class="kw">null</span>;
+<span class="kw">public</span> <span class="ty">RuleStatus</span> Status { <span class="kw">get</span> => StatusField.Value; <span class="kw">set</span> => StatusField.Value = value; }
+</code></pre>
+ 
+<h3>Reference Fields</h3>
+ 
+<table>
+  <tr><th>FieldInitializer</th><th>Meaning</th></tr>
+  <tr><td><code>NamedObjectRefField&lt;TOwner, TRef&gt;</code></td><td>FK reference to a NamedObject (look up by name)</td></tr>
+  <tr><td><code>NamedObjectRefListField&lt;TOwner, TRef&gt;</code></td><td>M:N junction table (or reverse nav, depending on sidecar)</td></tr>
+  <tr><td><code>SubentityRefField&lt;TOwner, TRef, TParent&gt;</code></td><td>FK to a specific child row (three type parameters)</td></tr>
+</table>
+ 
+<h3>List Fields</h3>
+ 
+<table>
+  <tr><th>FieldInitializer</th><th>Meaning</th></tr>
+  <tr><td><code>SubentityListField&lt;TOwner, TChild&gt;</code></td><td>1:N owned child list (SubentityObjectOf children)</td></tr>
+  <tr><td><code>NamedSubentityListField&lt;TOwner, TChild&gt;</code></td><td>1:N owned child list (NamedSubentityOf children)</td></tr>
+  <tr><td><code>StringListField&lt;T&gt;</code></td><td>List of strings stored in a normalized table</td></tr>
+</table>
+ 
+<h3>Registration Pattern</h3>
+ 
+<p>All fields are registered in <code>_RegisterFieldTypes()</code>. Always call <code>base._RegisterFieldTypes()</code> first. Use <code>RegisterField</code> for new fields and <code>RegisterFieldOverride</code> for inherited fields you need to replace.</p>
+ 
+<pre><code><span class="kw">protected override void</span> <span class="fn">_RegisterFieldTypes</span>()
+{
+    <span class="kw">base</span>._RegisterFieldTypes();
+ 
+    <span class="cm">// New fields</span>
+    RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">StringField</span>&lt;<span class="ty">MyModel</span>&gt;.Get(<span class="kw">nameof</span>(Code)));
+    RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">IntegerField</span>&lt;<span class="ty">MyModel</span>&gt;.Get(<span class="kw">nameof</span>(Priority)));
+    RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">SubentityListField</span>&lt;<span class="ty">MyModel</span>, <span class="ty">MyChild</span>&gt;.Get(<span class="kw">nameof</span>(Children)));
+ 
+    <span class="cm">// Override an inherited field (e.g., TrackedObject on a service)</span>
+    RegisterFieldOverride(
+        <span class="ty">FieldInitializer</span>.<span class="ty">SubentityRefField</span>&lt;<span class="ty">MyService</span>, <span class="ty">MyHistorySummary</span>, <span class="ty">BaseObject</span>&gt;
+            .Get(<span class="kw">nameof</span>(HistorySummary)));
+}
+</code></pre>
+ 
+<!-- ================================================================ -->
+<h2 id="service-types">5. Service Types</h2>
+ 
+<h3 id="tracked-object-service">5.1 TrackedObjectService</h3>
+ 
+<p>Use this for create/update/delete operations on a <code>TrackedObject</code>. The lifecycle flows through validation, then mutation, then commit:</p>
+ 
+<pre><code><span class="cm">// Lifecycle: ShopfloorService_Validate() -> ModifyEntity() -> commit</span></code></pre>
+ 
+<h4>Create Pattern</h4>
+ 
+<pre><code>[<span class="at">COTypeId</span>(<span class="str">"Bx92KpL"</span>)]
+<span class="kw">public partial class</span> <span class="ty">CreateBusinessRuleService</span> : <span class="ty">TrackedObjectService</span>
+{
+    <span class="kw">public</span> <span class="ty">StringField</span> NameField = <span class="kw">null</span>;
+    <span class="kw">public string</span> Name { <span class="kw">get</span> => NameField.Value; <span class="kw">set</span> => NameField.Value = value; }
+ 
+    <span class="kw">public new</span> <span class="ty">BusinessRule</span> TrackedObject
+    {
+        <span class="kw">get</span> => TrackedObjectField.GetObject() <span class="kw">as</span> <span class="ty">BusinessRule</span>;
+        <span class="kw">set</span> => TrackedObjectField.SetObject(value);
+    }
+ 
+    <span class="kw">protected override void</span> <span class="fn">_RegisterFieldTypes</span>()
+    {
+        <span class="kw">base</span>._RegisterFieldTypes();
+        RegisterField(<span class="ty">FieldInitializer</span>.<span class="ty">StringField</span>&lt;<span class="ty">CreateBusinessRuleService</span>&gt;.Get(<span class="kw">nameof</span>(Name)));
+    }
+ 
+    <span class="kw">public override void</span> <span class="fn">ShopfloorService_Validate</span>()
+    {
+        <span class="kw">base</span>.ShopfloorService_Validate();
+        <span class="kw">if</span> (<span class="kw">string</span>.IsNullOrWhiteSpace(Name))
+            <span class="kw">throw new</span> <span class="ty">MOMUserException</span>(<span class="str">"Name is required."</span>, (<span class="kw">int</span>)<span class="ty">ErrorCodes</span>.NameRequired);
+    }
+ 
+    <span class="kw">public override void</span> <span class="fn">ModifyEntity</span>()
+    {
+        <span class="kw">var</span> entity = Create&lt;<span class="ty">BusinessRule</span>&gt;();  <span class="cm">// framework method, NOT 'new'</span>
+        entity.Name = Name;
+        TrackedObject = entity;
+        <span class="kw">base</span>.ModifyEntity();
+    }
+}
+</code></pre>
+ 
+<h4>Update Pattern</h4>
+ 
+<p>In an update service, <code>TrackedObject</code> is already resolved by the framework from the request. You just modify the changed fields.</p>
+ 
+<pre><code><span class="kw">public override void</span> <span class="fn">ModifyEntity</span>()
+{
+    <span class="kw">var</span> entity = TrackedObject;
+    <span class="kw">if</span> (!<span class="kw">string</span>.IsNullOrWhiteSpace(NewDescription))
+        entity.Description = NewDescription;
+    <span class="kw">base</span>.ModifyEntity();
+}
+</code></pre>
+ 
+<h4>Delete Pattern</h4>
+ 
+<pre><code><span class="kw">public override void</span> <span class="fn">ModifyEntity</span>()
+{
+    TrackedObject.Delete();
+    <span class="kw">base</span>.ModifyEntity();
+}
+</code></pre>
+ 
+<h3 id="named-object-service">5.2 NamedObjectService&lt;T&gt;</h3>
+ 
+<p>For NamedObjects, the platform provides default CRUD automatically. If you need custom behavior, create a <code>NamedObjectService&lt;T&gt;</code> subclass and override lifecycle hooks.</p>
+ 
+<pre><code>[<span class="at">COTypeId</span>(<span class="str">"Kp3mNxR"</span>)]
+<span class="kw">public partial class</span> <span class="ty">RuleCategoryService</span> : <span class="ty">NamedObjectService</span>&lt;<span class="ty">RuleCategory</span>&gt;
+{
+    <span class="cm">// Empty class &mdash; platform handles everything</span>
+    <span class="cm">// Override lifecycle hooks only when you need custom logic</span>
+}
+</code></pre>
+ 
+<h3 id="shopfloor-service">5.3 ShopfloorService</h3>
+ 
+<p>Use <code>ShopfloorService</code> for cross-cutting operations that touch multiple entities or don't map to a single tracked root. Also used for message producers.</p>
+ 
+<p>Lifecycle: <code>ShopfloorService_Validate()</code> &rarr; <code>ModifyEntity()</code> &rarr; commit</p>
+ 
+<div class="callout callout-warn">
+  <strong>Platform Limitation</strong>
+  ShopfloorService does <strong>not</strong> support <code>ISubentityListField&lt;ServiceDetail&gt;</code> for nested input. If you need complex structured input on a ShopfloorService, use a flat <code>StringField</code> with JSON serialization and parse it manually.
+</div>
+ 
+<h3 id="inquiry-service">5.4 InquiryService</h3>
+ 
+<p>Use for read-only queries. Override <code>InquiryService_Execute()</code> to compose your query and map results. Supports pagination through <code>__PagingOptions</code> and returns results through <code>__InquiryResults</code>.</p>
+ 
+<pre><code>[<span class="at">COTypeId</span>(<span class="str">"Qw7dFgH"</span>)]
+<span class="kw">public partial class</span> <span class="ty">GetAllBusinessRulesInquiryService</span> : <span class="ty">InquiryService</span>
+{
+    <span class="cm">// Filter input</span>
+    <span class="kw">public</span> <span class="ty">StringField</span> NameFilterField = <span class="kw">null</span>;
+    <span class="kw">public string</span> NameFilter { <span class="kw">get</span> => NameFilterField.Value; <span class="kw">set</span> => NameFilterField.Value = value; }
+ 
+    <span class="cm">// Output</span>
+    <span class="kw">public</span> <span class="ty">IntegerField</span> TotalCountField = <span class="kw">null</span>;
+    <span class="kw">public int</span> TotalCount { <span class="kw">get</span> => TotalCountField.Value; <span class="kw">set</span> => TotalCountField.Value = value; }
+ 
+    <span class="kw">public override void</span> <span class="fn">InquiryService_Execute</span>()
+    {
+        <span class="kw">base</span>.InquiryService_Execute();
+ 
+        <span class="kw">var</span> filterByName = !<span class="kw">string</span>.IsNullOrWhiteSpace(NameFilter) ? <span class="num">1</span> : <span class="num">0</span>;
+        <span class="kw">var</span> queryParams = <span class="kw">new</span> <span class="ty">Dictionary</span>&lt;<span class="kw">string</span>, <span class="kw">object</span>&gt;
+        {
+            [<span class="str">"FilterByName"</span>] = filterByName,
+            [<span class="str">"Name"</span>] = NameFilter ?? <span class="str">"%"</span>,
+            [<span class="str">"Offset"</span>] = __PagingOptions?.Skip ?? <span class="num">0</span>,
+            [<span class="str">"Fetch"</span>] = __PagingOptions?.Limit ?? <span class="num">50</span>
+        };
+ 
+        ExecuteQuery(<span class="str">"GetAllBusinessRule"</span>, queryParams, __PagingOptions);
+ 
+        <span class="kw">if</span> (__InquiryResults?.Rows?.Count > <span class="num">0</span>)
+            TotalCount = Convert.ToInt32(__InquiryResults.Rows[<span class="num">0</span>][<span class="str">"TotalCount"</span>]);
+    }
+}
+</code></pre>
+ 
+<!-- ================================================================ -->
+<h2 id="service-detail-dtos">6. ServiceDetail DTOs</h2>
+ 
+<p>ServiceDetail classes are temporary data carriers. The platform deserializes API payload items into ServiceDetail objects so your service can process structured, nested input.</p>
+ 
+<h3>When to Use</h3>
+<ul>
+  <li>Structured list input on a <code>TrackedObjectService</code> (e.g., a list of condition groups to add to a rule).</li>
+  <li>Works with nesting up to 4+ levels deep on TrackedObjectService.</li>
+  <li>Does <strong>NOT</strong> work on ShopfloorService.</li>
+</ul>
+ 
+<h3>Field Type Restrictions</h3>
+<p>On ServiceDetail DTOs, stick to <code>StringField</code>, <code>IntegerField</code>, and <code>BooleanField</code>. Avoid <code>StdEnumField</code> on nested DTOs &mdash; it doesn't hydrate correctly at runtime.</p>
+ 
+<div class="callout callout-danger">
+  <strong>StdEnumField on ServiceDetail</strong>
+  The platform does not properly hydrate <code>StdEnumField</code> values on nested ServiceDetail objects. Use a <code>StringField</code> instead, and parse the enum in <code>ModifyEntity</code> with <code>Enum.TryParse()</code>.
+</div>
+ 
+<h3>Working with ServiceDetail Objects</h3>
+ 
+<pre><code><span class="cm">// Setting an ISubentityField value</span>
+Field.SetFieldValue(value);
+ 
+<span class="cm">// Getting an ISubentityField value</span>
+<span class="kw">var</span> detail = (<span class="ty">ConditionGroupDetail</span>)Field.GetObject();
+ 
+<span class="cm">// Iterating: use OfType&lt;T&gt;(), NOT Cast&lt;T&gt;()</span>
+<span class="kw">foreach</span> (<span class="kw">var</span> detail <span class="kw">in</span> ServiceDetails.OfType&lt;<span class="ty">ConditionGroupDetail</span>&gt;())
+{
+    detail.Validate();
+    <span class="cm">// process each detail</span>
+}
+</code></pre>
+ 
+<h3>API Payload Format</h3>
+<p>Every <code>ISubentityListField</code> item in the API payload must use the <code>ListItemAction</code>/<code>Value</code> wrapper:</p>
+ 
+<pre><code>{
+  <span class="jk">"ConditionGroups"</span>: [
+    {
+      <span class="jk">"ListItemAction"</span>: <span class="jv">"Add"</span>,
+      <span class="jk">"Value"</span>: {
+        <span class="jk">"Expression"</span>: <span class="jv">"Temperature > 100"</span>,
+        <span class="jk">"Sequence"</span>: <span class="num">1</span>
+      }
+    }
+  ]
+}
+</code></pre>
+ 
+<!-- ================================================================ -->
+<h2 id="json-sidecar-contract">7. JSON Sidecar Contract</h2>
+ 
+<p>The JSON sidecar is the metadata file that tells the framework how to handle your C# class. It's required for every model, service, and inquiry class (but not for ServiceDetail DTOs or enums).</p>
+ 
+<h3>Model Sidecar (Minimum)</h3>
+ 
+<pre><code>{
+  <span class="jk">"Description"</span>: <span class="jv">"A business rule for automated decision-making."</span>,
+  <span class="jk">"Label"</span>: <span class="jv">"Business Rule"</span>,
+  <span class="jk">"Persistence"</span>: {
+    <span class="jk">"TableName"</span>: <span class="jv">"BusinessRule"</span>
+  },
+  <span class="jk">"Fields"</span>: {
+    <span class="jk">"Name"</span>: {
+      <span class="jk">"Label"</span>: <span class="jv">"Rule Name"</span>,
+      <span class="jk">"Persistence"</span>: { <span class="jk">"ColumnName"</span>: <span class="jv">"Name"</span>, <span class="jk">"Length"</span>: <span class="num">255</span> }
+    },
+    <span class="jk">"IsEnabled"</span>: {
+      <span class="jk">"Label"</span>: <span class="jv">"Is Enabled"</span>,
+      <span class="jk">"Persistence"</span>: { <span class="jk">"ColumnName"</span>: <span class="jv">"IsEnabled"</span> }
+    },
+    <span class="jk">"Priority"</span>: {
+      <span class="jk">"Label"</span>: <span class="jv">"Priority"</span>,
+      <span class="jk">"Persistence"</span>: { <span class="jk">"ColumnName"</span>: <span class="jv">"Priority"</span> }
+    }
+  }
+}
+</code></pre>
+ 
+<h3>Service Sidecar (Minimum)</h3>
+ 
+<pre><code>{
+  <span class="jk">"Description"</span>: <span class="jv">"Creates a new business rule."</span>,
+  <span class="jk">"Label"</span>: <span class="jv">"Create Business Rule"</span>,
+  <span class="jk">"ExposedToAPI"</span>: <span class="kw">true</span>,
+  <span class="jk">"Fields"</span>: {
+    <span class="jk">"Name"</span>: {
+      <span class="jk">"Label"</span>: <span class="jv">"Rule Name"</span>,
+      <span class="jk">"Required"</span>: <span class="jv">"UserInputRequired"</span>
+    },
+    <span class="jk">"TotalCount"</span>: {
+      <span class="jk">"Label"</span>: <span class="jv">"Total Count"</span>,
+      <span class="jk">"Accessibility"</span>: { <span class="jk">"Readable"</span>: <span class="kw">true</span>, <span class="jk">"Writeable"</span>: <span class="kw">false</span> }
+    }
+  }
+}
+</code></pre>
+ 
+<h3>Key Sidecar Properties</h3>
+ 
+<table>
+  <tr><th>Property</th><th>Where</th><th>Purpose</th></tr>
+  <tr><td><code>Persistence.TableName</code></td><td>Model root</td><td>Database table name for this entity</td></tr>
+  <tr><td><code>Persistence.ColumnName</code></td><td>Field</td><td>Database column name for this field</td></tr>
+  <tr><td><code>Persistence.Length</code></td><td>Field</td><td>Max column length (string fields)</td></tr>
+  <tr><td><code>Retrieval.AssociationField</code></td><td>Field</td><td>Parent-side child list reverse nav (read-only, no DB column)</td></tr>
+  <tr><td><code>WriteNullWhenEmpty</code></td><td>Field persistence</td><td>Store NULL instead of empty/default</td></tr>
+  <tr><td><code>ExposedToAPI</code></td><td>Service root</td><td>Enable platform API endpoint generation</td></tr>
+  <tr><td><code>Accessibility.Readable</code></td><td>Field</td><td>Can callers read this field?</td></tr>
+  <tr><td><code>Accessibility.Writeable</code></td><td>Field</td><td>Can callers write this field?</td></tr>
+  <tr><td><code>Required</code></td><td>Field</td><td><code>"UserInputRequired"</code>, <code>"SystemRequired"</code>, or <code>"None"</code></td></tr>
+  <tr><td><code>SelectionValues.Mode</code></td><td>Field</td><td>Dropdown population: <code>Static</code>, <code>ListExpr</code>, <code>Event</code>, <code>Query</code>, <code>None</code></td></tr>
+</table>
+ 
+<h3>Retrieval vs Persistence (Critical Distinction)</h3>
+ 
+<p>The same <code>NamedObjectRefListField</code> C# type produces two completely different behaviors based on the sidecar:</p>
+ 
+<table>
+  <tr><th>Sidecar Entry</th><th>Result</th></tr>
+  <tr><td><code>"Persistence": { "TableName": "...", "ColumnName": "..." }</code></td><td>M:N junction table &mdash; framework creates and manages it</td></tr>
+  <tr><td><code>"Retrieval": { "AssociationField": "FieldName" }</code></td><td>Live reverse-nav query &mdash; no junction table, read-only</td></tr>
+</table>
+ 
+<h3>Index Definitions</h3>
+ 
+<pre><code>{
+  <span class="jk">"Indexes"</span>: {
+    <span class="jk">"ByNameUnique"</span>: {
+      <span class="jk">"DisplayName"</span>: <span class="jv">"Unique Rule Name"</span>,
+      <span class="jk">"IsUnique"</span>: <span class="kw">true</span>,
+      <span class="jk">"Keys"</span>: {
+        <span class="jk">"K1"</span>: { <span class="jk">"Expression"</span>: <span class="jv">"Name"</span>, <span class="jk">"SortOrder"</span>: <span class="jv">"asc"</span>, <span class="jk">"Position"</span>: <span class="num">0</span> }
+      }
+    }
+  }
+}
+</code></pre>
+ 
+<p>When <code>IsUnique: true</code>, always add a service-layer guard that checks for conflicts and throws a <code>MOMUserException</code> before commit. Don't let the raw DB constraint be the first signal to the user.</p>
+ 
+<!-- ================================================================ -->
+<h2 id="momsql-queries">8. momsql Queries</h2>
+ 
+<p>momsql queries are paired files that define parameterized SQL queries for inquiry services. They consist of a JSON metadata file and a SQL file.</p>
+ 
+<h3>File Structure</h3>
+ 
+<pre><code>Code/DatabaseEntities/Queries/
+  GetAllBusinessRule.momsql.json         <span class="cm"># Parameter definitions + column headers</span>
+  GetAllBusinessRule.Standard.momsql.sql <span class="cm"># Portable SQL query</span>
+</code></pre>
+ 
+<h3>JSON Metadata File</h3>
+ 
+<pre><code>{
+  <span class="jk">"Description"</span>: <span class="jv">"Get all business rules with filtering and pagination."</span>,
+  <span class="jk">"Label"</span>: <span class="jv">"GetAllBusinessRule"</span>,
+  <span class="jk">"Parameters"</span>: {
+    <span class="jk">"Name"</span>:         { <span class="jk">"DataType"</span>: <span class="jv">"String"</span>,  <span class="jk">"Optional"</span>: <span class="kw">true</span>, <span class="jk">"DefaultValueExpression"</span>: <span class="jv">"\"%\""</span> },
+    <span class="jk">"FilterByName"</span>: { <span class="jk">"DataType"</span>: <span class="jv">"Integer"</span>, <span class="jk">"Optional"</span>: <span class="kw">true</span>, <span class="jk">"DefaultValueExpression"</span>: <span class="num">0</span> },
+    <span class="jk">"Offset"</span>:       { <span class="jk">"DataType"</span>: <span class="jv">"Integer"</span>, <span class="jk">"Optional"</span>: <span class="kw">true</span>, <span class="jk">"DefaultValueExpression"</span>: <span class="num">0</span> },
+    <span class="jk">"Fetch"</span>:        { <span class="jk">"DataType"</span>: <span class="jv">"Integer"</span>, <span class="jk">"Optional"</span>: <span class="kw">true</span>, <span class="jk">"DefaultValueExpression"</span>: <span class="num">50</span> }
+  },
+  <span class="jk">"ColumnHeaders"</span>: {
+    <span class="jk">"0"</span>: { <span class="jk">"Name"</span>: <span class="jv">"BusinessRule.Name"</span>, <span class="jk">"Alias"</span>: <span class="jv">"name"</span>, <span class="jk">"DataType"</span>: <span class="jv">"String"</span> }
+  }
+}
+</code></pre>
+ 
+<h3>SQL File</h3>
+ 
+<pre><code><span class="sql">SELECT</span>
+    br.Name <span class="sql">AS</span> name,
+    br.Description <span class="sql">AS</span> description,
+    br.IsEnabled <span class="sql">AS</span> isEnabled,
+    <span class="sql">COUNT</span>(*) <span class="sql">OVER</span>() <span class="sql">AS</span> TotalCount
+<span class="sql">FROM</span> BusinessRule br
+<span class="sql">WHERE</span> (:FilterByName = <span class="num">0</span> <span class="sql">OR</span> br.Name <span class="sql">LIKE</span> :Name <span class="sql">ESCAPE</span> <span class="str">'\'</span>)
+<span class="sql">ORDER BY</span> br.Name <span class="sql">ASC</span>
+<span class="sql">OFFSET</span> :Offset <span class="sql">ROWS FETCH NEXT</span> :Fetch <span class="sql">ROWS ONLY</span>
+</code></pre>
+ 
+<h3>Key Patterns</h3>
+ 
+<table>
+  <tr><th>Pattern</th><th>Purpose</th></tr>
+  <tr><td><code>:ParamName</code></td><td>Parameter syntax in SQL (must match JSON keys)</td></tr>
+  <tr><td><code>(:FilterByX = 0 OR condition)</code></td><td>Conditional filtering (skip filter when 0)</td></tr>
+  <tr><td><code>COUNT(*) OVER() AS TotalCount</code></td><td>Total count before pagination</td></tr>
+  <tr><td><code>OFFSET :Offset ROWS FETCH NEXT :Fetch ROWS ONLY</code></td><td>Pagination</td></tr>
+  <tr><td><code>$Type.Field</code></td><td>Meta-expression for portable column references</td></tr>
+  <tr><td><code>$Type.$$RBase.Name</code></td><td>RevisionBase join for revisioned objects</td></tr>
+</table>
+ 
+<div class="callout callout-info">
+  <strong>PostgreSQL Gotcha</strong>
+  When comparing boolean parameters in PostgreSQL, use <code>CAST(:Param AS BOOLEAN)</code>. Direct boolean comparison without casting will fail.
+</div>
+ 
+<!-- ================================================================ -->
+<h2 id="api-patterns">9. API Patterns</h2>
+ 
+<h3>NamedObject API</h3>
+ 
+<table>
+  <tr><th>Operation</th><th>HTTP</th><th>Pattern</th></tr>
+  <tr><td>Create</td><td><code>POST /api/RuleCategory</code></td><td>Body: <code>{ "Name": "Validation", "Description": "..." }</code></td></tr>
+  <tr><td>Get by Name</td><td><code>GET /api/RuleCategory/{name}</code></td><td>Returns the entity</td></tr>
+  <tr><td>Update</td><td><code>PUT /api/RuleCategory</code></td><td>Body includes <code>EntityKey</code></td></tr>
+  <tr><td>Delete</td><td><code>DELETE /api/RuleCategory/{name}</code></td><td>&mdash;</td></tr>
+</table>
+ 
+<h3>TrackedObjectService API</h3>
+ 
+<pre><code><span class="sql">POST</span> /api/CreateBusinessRuleService/Execute
+ 
+{
+  <span class="jk">"Input"</span>: {
+    <span class="jk">"Name"</span>: <span class="jv">"Temperature Check"</span>,
+    <span class="jk">"IsEnabled"</span>: <span class="kw">true</span>,
+    <span class="jk">"Priority"</span>: <span class="num">1</span>
+  },
+  <span class="jk">"__RequestData"</span>: {
+    <span class="jk">"__Defaults"</span>: {
+      <span class="jk">"__Value"</span>: <span class="jv">"*"</span>
+    }
+  }
+}
+</code></pre>
+ 
+<h3>TrackedObject Reference in API</h3>
+ 
+<p>When a service's <code>TrackedObject</code> field references an existing entity, include <code>__Name</code> and <code>__COTypeName</code>:</p>
+ 
+<pre><code>{
+  <span class="jk">"Input"</span>: {
+    <span class="jk">"TrackedObject"</span>: {
+      <span class="jk">"__Name"</span>: <span class="jv">"Temperature Check"</span>,
+      <span class="jk">"__COTypeName"</span>: <span class="jv">"BusinessRule"</span>
+    },
+    <span class="jk">"NewDescription"</span>: <span class="jv">"Updated description"</span>
+  }
+}
+</code></pre>
+ 
+<h3>InquiryService API</h3>
+ 
+<pre><code><span class="sql">POST</span> /api/GetAllBusinessRulesInquiryService/Execute
+ 
+{
+  <span class="jk">"Input"</span>: {
+    <span class="jk">"NameFilter"</span>: <span class="jv">"Temp%"</span>
+  },
+  <span class="jk">"__InquiryResults"</span>: {},
+  <span class="jk">"__PagingOptions"</span>: {
+    <span class="jk">"Skip"</span>: <span class="num">0</span>,
+    <span class="jk">"Limit"</span>: <span class="num">50</span>
+  }
+}
+</code></pre>
+ 
+<h3>ListItemAction/Value Wrapper</h3>
+ 
+<p>Every item in an <code>ISubentityListField</code> in the API payload must use this wrapper format:</p>
+ 
+<pre><code>{
+  <span class="jk">"ConditionGroups"</span>: [
+    {
+      <span class="jk">"ListItemAction"</span>: <span class="jv">"Add"</span>,
+      <span class="jk">"Value"</span>: {
+        <span class="jk">"Expression"</span>: <span class="jv">"x > 10"</span>,
+        <span class="jk">"Sequence"</span>: <span class="num">1</span>
+      }
+    },
+    {
+      <span class="jk">"ListItemAction"</span>: <span class="jv">"Update"</span>,
+      <span class="jk">"Value"</span>: {
+        <span class="jk">"Expression"</span>: <span class="jv">"x > 20"</span>
+      }
+    },
+    {
+      <span class="jk">"ListItemAction"</span>: <span class="jv">"Delete"</span>,
+      <span class="jk">"Value"</span>: { }
+    }
+  ]
+}
+</code></pre>
+ 
+<!-- ================================================================ -->
+<h2 id="execution-context">10. _ExecutionContext API</h2>
+ 
+<p><code>_ExecutionContext</code> is injected by the framework into every object that extends <code>BaseObject</code>. It's your single entry point for all data access, cache, bulk operations, and platform services.</p>
+ 
+<h3>Entity Resolution</h3>
+ 
+<table>
+  <tr><th>Method</th><th>Description</th></tr>
+  <tr><td><code>GetById&lt;T&gt;(string id)</code></td><td>Resolve by string ID (cache-first, then DB)</td></tr>
+  <tr><td><code>GetById&lt;T&gt;(new InstanceId(id))</code></td><td>Resolve by typed InstanceId</td></tr>
+  <tr><td><code>GetByName&lt;T&gt;(name)</code></td><td>Resolve a NamedObject by name</td></tr>
+  <tr><td><code>QueryAll&lt;T&gt;()</code></td><td>Return all instances of type T</td></tr>
+  <tr><td><code>QueryAll&lt;T&gt;(predicate)</code></td><td>Return filtered instances using LINQ</td></tr>
+  <tr><td><code>RetrieveEntityById&lt;T&gt;(id)</code></td><td>Fresh DB read (bypass cache)</td></tr>
+  <tr><td><code>LookupIdByName(typeof(T), name)</code></td><td>Lightweight existence check (returns ID or null)</td></tr>
+</table>
+ 
+<pre><code><span class="cm">// Common patterns</span>
+<span class="kw">var</span> rule = _ExecutionContext.GetById&lt;<span class="ty">BusinessRule</span>&gt;(<span class="kw">new</span> <span class="ty">InstanceId</span>(ruleId));
+<span class="kw">var</span> category = _ExecutionContext.GetByName&lt;<span class="ty">RuleCategory</span>&gt;(<span class="str">"Validation"</span>);
+<span class="kw">var</span> allRules = _ExecutionContext.QueryAll&lt;<span class="ty">BusinessRule</span>&gt;();
+<span class="kw">var</span> active = _ExecutionContext.QueryAll&lt;<span class="ty">BusinessRule</span>&gt;(r => r.IsEnabled == <span class="kw">true</span>);
+ 
+<span class="cm">// Check existence without loading the full object</span>
+<span class="kw">var</span> exists = _ExecutionContext.LookupIdByName(<span class="kw">typeof</span>(<span class="ty">RuleCategory</span>), <span class="str">"Validation"</span>) != <span class="kw">null</span>;
+</code></pre>
+ 
+<h3>Creating Objects</h3>
+ 
+<p><code>Create&lt;T&gt;()</code> is the <strong>only</strong> correct way to instantiate framework objects. It injects the current <code>_ExecutionContext</code> into the new object.</p>
+ 
+<pre><code><span class="cm">// Create a new entity (transient until committed)</span>
+<span class="kw">var</span> rule = Create&lt;<span class="ty">BusinessRule</span>&gt;();
+rule.Name = <span class="str">"My Rule"</span>;
+ 
+<span class="cm">// Call a sub-service in the same transaction</span>
+<span class="kw">var</span> svc = Create&lt;<span class="ty">NamedObjectService</span>&lt;<span class="ty">RuleCategory</span>&gt;&gt;();
+svc.Create();
+svc.ExecuteService();
+</code></pre>
+ 
+<div class="callout callout-danger">
+  <strong>Never Use 'new' for Framework Objects</strong>
+  Objects created with <code>new MyService()</code> or <code>new MyModel()</code> won't have <code>_ExecutionContext</code> injected and will fail at runtime.
+</div>
+ 
+<h3>Bulk Operations</h3>
+ 
+<pre><code><span class="cm">// Delete all subentities of a parent</span>
+_ExecutionContext.BulkAPI.BulkDeleteSubentityItems&lt;<span class="ty">RuleConditionGroup</span>&gt;(parentRule);
+ 
+<span class="cm">// Delete entities matching a filter</span>
+<span class="kw">var</span> q = <span class="kw">new</span> <span class="ty">BulkDeleteQueryParams</span>(<span class="str">"TraceRecord.LastActivityDate &lt;= :CutoffDate"</span>);
+q.AddQueryParameter(<span class="str">"CutoffDate"</span>, DateTimeOffset.UtcNow.AddDays(-<span class="num">30</span>),
+    <span class="ty">DataType</span>.DateTime);
+_ExecutionContext.BulkAPI.BulkDeleteEntitiesWithQuery&lt;<span class="ty">TraceRecord</span>&gt;(q);
+</code></pre>
+ 
+<h3>Other Useful APIs</h3>
+ 
+<table>
+  <tr><th>API</th><th>Usage</th></tr>
+  <tr><td><code>Platform.UserCtx.Name</code></td><td>Get the current user's name</td></tr>
+  <tr><td><code>Platform.ApplicationName</code></td><td>Get the module/application name</td></tr>
+  <tr><td><code>Variables["key"] = value</code></td><td>Pass data across service calls</td></tr>
+  <tr><td><code>GetAllUsingRetrievalQuery&lt;T&gt;(params)</code></td><td>Execute a named momsql query</td></tr>
+</table>
+ 
+<!-- ================================================================ -->
+<h2 id="enums">11. Enums</h2>
+ 
+<p>Enums in OCX must derive from <code>byte</code>. This is because they're stored as a byte in the database.</p>
+ 
+<pre><code><span class="kw">public enum</span> <span class="ty">RuleStatus</span> : <span class="kw">byte</span>
+{
+    Draft = <span class="num">0</span>,
+    Active = <span class="num">1</span>,
+    Disabled = <span class="num">2</span>,
+    Archived = <span class="num">3</span>
+}
+</code></pre>
+ 
+<h3>Rules</h3>
+ 
+<ul>
+  <li>Use <code>StdEnumField&lt;T&gt;</code> on <strong>model</strong> classes.</li>
+  <li>Use <code>StringField</code> on <strong>ServiceDetail</strong> DTOs (StdEnumField doesn't hydrate on nested DTOs).</li>
+  <li>Don't use C# reserved keywords as member names (even with <code>@</code> escape).</li>
+  <li>Convert string to enum in <code>ModifyEntity</code>:</li>
+</ul>
+ 
+<pre><code><span class="kw">if</span> (<span class="ty">Enum</span>.TryParse&lt;<span class="ty">RuleStatus</span>&gt;(detail.StatusString, <span class="kw">out var</span> status))
+    entity.Status = status;
+<span class="kw">else</span>
+    <span class="kw">throw new</span> <span class="ty">MOMUserException</span>($<span class="str">"Invalid status: {detail.StatusString}"</span>, (<span class="kw">int</span>)<span class="ty">ErrorCodes</span>.InvalidStatus);
+</code></pre>
+ 
+<!-- ================================================================ -->
+<h2 id="seed-data">12. Seed Data</h2>
+ 
+<p>Seed data files populate reference records when a module is installed or upgraded. They're JSON files applied idempotently by the platform.</p>
+ 
+<h3>File Naming</h3>
+<pre><code><span class="cm"># Pattern: {Version}_{ModuleName}.model.seedfile.json</span>
+1.0.0_Rule.model.seedfile.json
+</code></pre>
+ 
+<h3>Location</h3>
+<pre><code>Code/Config/SeedDataFiles/</code></pre>
+ 
+<h3>Structure</h3>
+ 
+<pre><code>{
+  <span class="jk">"input"</span>: {
+    <span class="jk">"R-CAT-Validation"</span>: {
+      <span class="jk">"module"</span>: <span class="jv">"Rule"</span>,
+      <span class="jk">"type"</span>: <span class="jv">"RuleCategory"</span>,
+      <span class="jk">"operation"</span>: <span class="jv">"Add"</span>,
+      <span class="jk">"data"</span>: {
+        <span class="jk">"Input"</span>: {
+          <span class="jk">"Name"</span>: <span class="jv">"Validation"</span>,
+          <span class="jk">"Description"</span>: <span class="jv">"Rules for data validation"</span>
+        }
+      }
+    },
+    <span class="jk">"R-CAT-Calculation"</span>: {
+      <span class="jk">"module"</span>: <span class="jv">"Rule"</span>,
+      <span class="jk">"type"</span>: <span class="jv">"RuleCategory"</span>,
+      <span class="jk">"operation"</span>: <span class="jv">"Add"</span>,
+      <span class="jk">"data"</span>: {
+        <span class="jk">"Input"</span>: {
+          <span class="jk">"Name"</span>: <span class="jv">"Calculation"</span>,
+          <span class="jk">"Description"</span>: <span class="jv">"Rules for business calculations"</span>
+        }
+      }
+    }
+  }
+}
+</code></pre>
+ 
+<h3>Special Field Formats</h3>
+ 
+<table>
+  <tr><th>Field Type</th><th>Seed Data Format</th></tr>
+  <tr><td>Reference Field</td><td><code>{ "__Name": "CategoryName", "__TypeOfRefDto": "NamedRefDTO" }</code></td></tr>
+  <tr><td>StringListField</td><td><code>[{ "value": "TagA" }, { "value": "TagB" }]</code></td></tr>
+  <tr><td>Enum</td><td>String name (not byte value): <code>"Priority": "High"</code></td></tr>
+</table>
+ 
+<div class="callout callout-warn">
+  <strong>Immutability Rule</strong>
+  Never edit a seed file that's already been deployed. Create a new versioned file for changes.
+</div>
+ 
+<!-- ================================================================ -->
+<h2 id="permission-groups">13. Permission Groups</h2>
+ 
+<p>The <code>MOMPermissionGroups.json</code> file at <code>Code/MOMPermissionGroups.json</code> defines which user roles can access which API endpoints.</p>
+ 
+<h3>Structure</h3>
+ 
+<pre><code>[
+  {
+    <span class="jk">"Name"</span>: <span class="jv">"ManageBusinessRule"</span>,
+    <span class="jk">"ShortName"</span>: <span class="jv">"Manage BusinessRule"</span>,
+    <span class="jk">"Permissions"</span>: [
+      {
+        <span class="jk">"Resource"</span>: <span class="jv">"Rule.CreateBusinessRuleService"</span>,
+        <span class="jk">"ResourceType"</span>: <span class="jv">"endpoint:service"</span>,
+        <span class="jk">"Grants"</span>: <span class="jv">"Invoke"</span>
+      },
+      {
+        <span class="jk">"Resource"</span>: <span class="jv">"Rule.GetAllBusinessRulesInquiryService"</span>,
+        <span class="jk">"ResourceType"</span>: <span class="jv">"endpoint:inquiry"</span>,
+        <span class="jk">"Grants"</span>: <span class="jv">"Invoke"</span>
+      }
+    ]
+  },
+  {
+    <span class="jk">"Name"</span>: <span class="jv">"ViewBusinessRule"</span>,
+    <span class="jk">"ShortName"</span>: <span class="jv">"View BusinessRule"</span>,
+    <span class="jk">"Permissions"</span>: [
+      {
+        <span class="jk">"Resource"</span>: <span class="jv">"Rule.GetAllBusinessRulesInquiryService"</span>,
+        <span class="jk">"ResourceType"</span>: <span class="jv">"endpoint:inquiry"</span>,
+        <span class="jk">"Grants"</span>: <span class="jv">"Invoke"</span>
+      }
+    ]
+  }
+]
+</code></pre>
+ 
+<h3>Resource Types</h3>
+ 
+<table>
+  <tr><th>ResourceType</th><th>Used For</th><th>Typical Grants</th></tr>
+  <tr><td><code>endpoint:service</code></td><td>Write services (Create/Update/Delete)</td><td><code>Invoke</code></td></tr>
+  <tr><td><code>endpoint:inquiry</code></td><td>Inquiry services (GetById/GetAll)</td><td><code>Invoke</code></td></tr>
+  <tr><td><code>endpoint:model</code></td><td>Standard CRUD model endpoints</td><td><code>Create, Read, Update, Delete</code></td></tr>
+</table>
+ 
+<p>The typical pattern is two groups per object concept: <strong>Manage</strong> (all services + inquiries) and <strong>View</strong> (inquiry services only).</p>
+ 
+<!-- ================================================================ -->
+<h2 id="module-setup">14. Module Setup (from OCX Template)</h2>
+ 
+<p>Here's how to bootstrap a new module from scratch:</p>
+ 
+<h3>Step 1: Clone the Template</h3>
+<pre><code>git clone https://gitlab.industrysoftware.automation.siemens.com/dm/opcenterx/metadata-models/M1_Template.git</code></pre>
+ 
+<h3>Step 2: Run the Copy-From-Template Script</h3>
+<pre><code><span class="kw">cd</span> M1_Template
+powershell -ExecutionPolicy Bypass -Command <span class="str">"& { .\Copy-From-Template.ps1 -ModelName 'Rule' -Namespace 'Siemens.MOM.Metadata' -ModelVersion '1.0.0' -RepoName 'M1_Rule' -RepoURL '&lt;your-repo-url&gt;' }"</span></code></pre>
+ 
+<h3>Step 3: Copy Generated Content</h3>
+<p>Copy everything from the generated <code>M1_Rule</code> folder (except <code>.git</code> and <code>.vs</code>) into your target repository.</p>
+ 
+<h3>Step 4: Add Submodules</h3>
+<p>Add required submodules (most commonly <code>M1_Common</code>) using the submodule skill.</p>
+ 
+<h3>Step 5: Update Project Files</h3>
+<ul>
+  <li>Fix <code>.csproj</code> using the reference template.</li>
+  <li>Add <code>.gitlab-ci.yml</code> from the reference template.</li>
+  <li>Update <code>modelconfig.json</code> with correct dependencies.</li>
+  <li>Ensure <code>dependencies.props</code> version matches <code>modelconfig.json</code>.</li>
+</ul>
+ 
+<div class="callout callout-warn">
+  <strong>Name Collision Warning</strong>
+  The <code>-ModelName</code> becomes a namespace segment. If a model class uses the same name as the module (e.g., module <code>Invoice</code> with model <code>Invoice</code>), you'll get CS0118 errors. Use different names: module <code>Invoicing</code> with model <code>Invoice</code>, or module <code>Invoice</code> with model <code>InvoiceRecord</code>.
+</div>
+ 
+<!-- ================================================================ -->
+<h2 id="pitfalls">15. Common Pitfalls and Lessons Learned</h2>
+ 
+<p>These are the traps that have caught developers before. Read through these before you start building.</p>
+ 
+<h3>Service Lifecycle</h3>
+ 
+<table>
+  <tr><th>Pitfall</th><th>Correct Approach</th></tr>
+  <tr><td>Overriding <code>Validate()</code> on a service</td><td>Override <code>ShopfloorService_Validate()</code> instead &mdash; that's the service validation hook</td></tr>
+  <tr><td>Calling sub-service in <code>AfterCommit</code></td><td>Move to <code>ModifyEntity()</code> &mdash; <code>AfterCommit</code> opens a new transaction</td></tr>
+  <tr><td>Assigning <code>TrackedObject</code> after <code>base.ModifyEntity()</code></td><td>Assign <strong>before</strong> calling <code>base.ModifyEntity()</code> so the framework persists the correct object</td></tr>
+  <tr><td>External HTTP call inside <code>ModifyEntity</code></td><td>Move to <code>AfterCommit</code> &mdash; if the call succeeds but commit fails, you get split-brain</td></tr>
+</table>
+ 
+<h3>Field and Model Issues</h3>
+ 
+<table>
+  <tr><th>Pitfall</th><th>Correct Approach</th></tr>
+  <tr><td><code>StdEnumField</code> on ServiceDetail DTOs</td><td>Use <code>StringField</code> + <code>Enum.TryParse()</code> in service code</td></tr>
+  <tr><td>Using <code>RegisterField</code> for inherited fields</td><td>Use <code>RegisterFieldOverride</code> to avoid double-registration</td></tr>
+  <tr><td>Registering <code>Parent</code> on subentity classes</td><td>Don't &mdash; base class provides it automatically</td></tr>
+  <tr><td>Using <code>Cast&lt;T&gt;()</code> to iterate ServiceDetails</td><td>Use <code>OfType&lt;T&gt;()</code> instead</td></tr>
+  <tr><td>Blank <code>[COTypeId("")]</code></td><td>Always generate a real value using IdGenerator tool</td></tr>
+</table>
+ 
+<h3>API and Payload Issues</h3>
+ 
+<table>
+  <tr><th>Pitfall</th><th>Correct Approach</th></tr>
+  <tr><td>Missing <code>ListItemAction</code>/<code>Value</code> wrapper on list items</td><td>Every <code>ISubentityListField</code> item needs this wrapper in the API payload</td></tr>
+  <tr><td>Nested ServiceDetail on ShopfloorService</td><td>Use flat <code>StringField</code> with JSON &mdash; platform limitation</td></tr>
+  <tr><td>Using <code>Newtonsoft.Json</code></td><td>Not available &mdash; use <code>System.Text.Json</code> or manual parsing</td></tr>
+</table>
+ 
+<h3>Database and Query Issues</h3>
+ 
+<table>
+  <tr><th>Pitfall</th><th>Correct Approach</th></tr>
+  <tr><td>Using <code>InstanceId</code> column name in direct SQL</td><td>Use <code>Id</code> &mdash; the DB column is <code>Id</code>, not <code>InstanceId</code></td></tr>
+  <tr><td>Using <code>ParentId</code> in JOINs</td><td>Use the named FK column (e.g., <code>BusinessRuleId</code>)</td></tr>
+  <tr><td><code>InstanceId</code> in NHibernate LINQ predicates</td><td><code>InstanceId</code> isn't directly mappable &mdash; use string comparison or <code>GetById</code></td></tr>
+  <tr><td>Parameter name mismatch between C# and momsql</td><td>Dictionary keys must exactly match <code>:ParamName</code> in SQL</td></tr>
+</table>
+ 
+<h3>Configuration Issues</h3>
+ 
+<table>
+  <tr><th>Pitfall</th><th>Correct Approach</th></tr>
+  <tr><td>Changing version only in <code>modelconfig.json</code></td><td>Update <strong>both</strong> <code>modelconfig.json</code> and <code>dependencies.props</code></td></tr>
+  <tr><td>Seed data using plain arrays for lists</td><td>Use <code>[{ "value": "..." }]</code> format</td></tr>
+  <tr><td>Seed data reference fields as plain strings</td><td>Use <code>{ "__Name": "...", "__TypeOfRefDto": "NamedRefDTO" }</code></td></tr>
+  <tr><td>Editing deployed seed files</td><td>Create a new versioned seed file instead</td></tr>
+</table>
+ 
+<h3>Transaction Model</h3>
+ 
+<table>
+  <tr><th>Pitfall</th><th>Correct Approach</th></tr>
+  <tr><td>Assuming <code>AfterCommit</code> is in-transaction</td><td>It's not &mdash; the commit is already done. Use <code>AfterExecute</code> for atomic side effects</td></tr>
+  <tr><td>Catching <code>MOMConcurrentUpdateException</code> and continuing</td><td>Retry the <strong>full operation</strong> from scratch (re-read + re-apply)</td></tr>
+  <tr><td>Catching <code>MOMUserException</code> and re-wrapping it</td><td>Always re-throw with <code>throw;</code> to preserve the original error code</td></tr>
+</table>
+ 
+<h3>Error Handling</h3>
+ 
+<table>
+  <tr><th>Pitfall</th><th>Correct Approach</th></tr>
+  <tr><td>Magic integer error codes inline</td><td>Define all codes in a central <code>ErrorCodes</code> enum in <code>Code/Helper/</code></td></tr>
+  <tr><td>Duplicate enum values (compiles silently!)</td><td>Grep the enum for the numeric value before adding new codes</td></tr>
+  <tr><td>Using <code>new MyObject()</code> instead of <code>Create&lt;T&gt;()</code></td><td>Always use <code>Create&lt;T&gt;()</code> for framework objects</td></tr>
+</table>
+ 
+<!-- ================================================================ -->
+<h2 id="glossary">16. Glossary</h2>
+ 
+<table>
+  <tr><th>Term</th><th>Definition</th></tr>
+  <tr><td><strong>BaseObject</strong></td><td>The lowest common base class for all persistent model entities and framework objects in the MetaModel.</td></tr>
+  <tr><td><strong>BizLogicEngine</strong></td><td>The in-process test runner that loads your module's DLL and lets you execute services in unit tests without a running API.</td></tr>
+  <tr><td><strong>COTypeId</strong></td><td>A unique identifier attribute required on every entity and service class. Generated by <code>IdGenerator.exe</code>, never hand-crafted.</td></tr>
+  <tr><td><strong>ExecutionContext</strong></td><td>The injected runtime context (<code>_ExecutionContext</code>) available in all framework objects. Provides data access, cache, bulk operations, and platform services.</td></tr>
+  <tr><td><strong>FieldInitializer</strong></td><td>The static factory class used in <code>_RegisterFieldTypes()</code> to declare what fields an entity or service owns.</td></tr>
+  <tr><td><strong>InquiryService</strong></td><td>A read-only service base class for filtered, sorted, paginated queries. Never mutates data.</td></tr>
+  <tr><td><strong>JSON Sidecar</strong></td><td>The <code>.json</code> metadata file paired with every <code>.cs</code> model or service class. Defines persistence, API exposure, labels, and field metadata.</td></tr>
+  <tr><td><strong>M1_Common</strong></td><td>The shared Git submodule containing base classes, utilities, and framework types that all modules depend on.</td></tr>
+  <tr><td><strong>M1_Template</strong></td><td>The starter template repository cloned to bootstrap new modules.</td></tr>
+  <tr><td><strong>MessageObject</strong></td><td>A payload contract for cross-service or cross-module messaging (NATS/Kafka). Contains <code>[MessageFieldId]</code>-decorated fields.</td></tr>
+  <tr><td><strong>modelconfig.json</strong></td><td>The module identity file declaring name, version, platform version, namespace prefix, and dependencies.</td></tr>
+  <tr><td><strong>MOMUserException</strong></td><td>The standard exception type for business rule violations. Carries a human-readable message and a stable numeric error code.</td></tr>
+  <tr><td><strong>momsql</strong></td><td>A paired query format (JSON metadata + SQL) used by inquiry services for parameterized database queries.</td></tr>
+  <tr><td><strong>NamedObject</strong></td><td>A base class for stable, named configuration entities. Gets free platform CRUD APIs.</td></tr>
+  <tr><td><strong>RegisterField</strong></td><td>The method used in <code>_RegisterFieldTypes()</code> to declare a new field on an entity or service.</td></tr>
+  <tr><td><strong>RegisterFieldOverride</strong></td><td>Used instead of <code>RegisterField</code> when replacing an inherited field from a base class.</td></tr>
+  <tr><td><strong>Seed Data</strong></td><td>Versioned JSON files that populate initial reference data when a module is installed or upgraded.</td></tr>
+  <tr><td><strong>ServiceDetail</strong></td><td>A temporary data container (DTO) for structured API input. Not stored in the database.</td></tr>
+  <tr><td><strong>ShopfloorService</strong></td><td>A service base class for cross-cutting mutations that touch multiple entities. Also used for message producers.</td></tr>
+  <tr><td><strong>SubentityObjectOf&lt;T&gt;</strong></td><td>A base class for anonymous child rows (identified by auto-generated <code>InstanceId</code>) owned by a parent entity.</td></tr>
+  <tr><td><strong>TrackedObject</strong></td><td>A base class for mutable domain entities with explicit lifecycle services and audit trail support.</td></tr>
+  <tr><td><strong>TrackedObjectService</strong></td><td>A service base class for create/update/delete operations on a <code>TrackedObject</code>.</td></tr>
+</table>
+ 
+<hr>
+ 
+<p style="text-align:center; color:#888; font-size:0.9rem; margin-top:40px;">
+  OPCenter X MetaModel Framework Guide &mdash; Siemens Digital Industries Software<br>
+  Generated July 2026
+</p>
+ 
+</div><!-- .page-wrapper -->
+</body>
+</html>
+ 
